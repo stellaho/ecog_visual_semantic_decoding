@@ -15,7 +15,9 @@ class ChannelDropout(nn.Module):
         if not self.training or self.p == 0:
             return x
 
-        mask = x.new_empty(x.size(0), x.size(1), 1).bernoulli_(1 - self.p)
+        mask = torch.bernoulli(
+            torch.ones(x.size(0), x.size(1), 1, device=x.device) * (1 - self.p)
+        )
         return x * mask
 
 
